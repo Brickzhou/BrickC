@@ -1,0 +1,64 @@
+﻿{
+  "header": {
+    "logoAlt": "Refik Anadol logo",
+    "menu": [
+      {"id": "menu_works", "label": "Works", "link": "works.html"},
+      {"id": "menu_about", "label": "About", "link": "refik-anadol.html"},
+      {"id": "menu_events", "label": "Events", "link": "events.html"},
+      {"id": "menu_digital", "label": "Digital Collections", "link": "https://nft.refikanadol.com/"}
+    ],
+    "social": {
+      "instagram": "https://www.instagram.com/refikanadol",
+      "twitter": "https://www.twitter.com/refikanadol",
+      "linkedin": "https://www.linkedin.com/in/refikanadol",
+      "facebook": "https://www.facebook.com/refikanadol",
+      "discord": "https://discord.com/invite/jxn8Pd5xmx"
+    }
+  },
+  "heroSlides": [
+    {
+      "id": "slide_1",
+      "type": "UPCOMING",
+      "title": "DATALAND",
+      "description": "World's first Museum of AI Arts opening in Los Angeles",
+      "button": {"label": "LEARN", "link": "https://dataland.art/"},
+      "bgColor": "#07ffff",
+      "videoDesktop": "assets/media/slide1-desktop.mp4",
+      "videoMobile": "assets/media/slide1-mobile.mp4"
+    },
+    {
+      "id": "slide_2",
+      "type": "NEWS",
+      "title": "Large Nature Model at NVIDIA GTC 2024",
+      "description": "LNM - World's first Generative AI Model dedicated to Nature",
+      "button": {"label": "READ", "link": "https://refikanadol.com/works/large-nature-model-living-art/"},
+      "bgColor": "#bfff00",
+      "videoDesktop": "assets/media/slide2-desktop.mp4",
+      "videoMobile": "assets/media/slide2-mobile.mp4"
+    },
+    {
+      "id": "slide_3",
+      "type": "NEW PROJECT",
+      "title": "Machine Hallucinations : Sphere",
+      "description": "LA Times : The latest canvas for Refik Anadol’s AI-generated art? The new Sphere in Las Vegas",
+      "button": {"label": "READ", "link": "https://www.latimes.com/entertainment-arts/story/2023-08-31/refik-anadol-ai-generated-art-las-vegas-sphere-opening"},
+      "bgColor": "#0300c6",
+      "videoDesktop": "assets/media/slide3-desktop.mp4",
+      "videoMobile": "assets/media/slide3-mobile.mp4"
+    },
+    {
+      "id": "slide_4",
+      "type": "NEW PROJECT",
+      "title": "MoMA – Unsupervised",
+      "description": "AI Art: How artists are using and confronting machine learning | HOW TO SEE LIKE A MACHINE",
+      "button": {"label": "WATCH", "link": "https://www.youtube.com/watch?v=G2XdZIC3AM8"},
+      "bgColor": "#ba8200",
+      "videoDesktop": "assets/media/slide4-desktop.mp4",
+      "videoMobile": "assets/media/slide4-mobile.mp4"
+    }
+  ],
+  "footer": {
+    "legal": "ALL RIGHTS RESERVED © 2025",
+    "brand": "BRICK CHOW"
+  }
+}
