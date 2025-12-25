@@ -686,7 +686,9 @@
 						}
 
 						var currentIndex = slides.index($currentSlide);
-						var nextIndex = (currentIndex + 1) % slides.length;
+						var nextIndex = (currentIndex + 1) % slides.length; // 使用模运算确保循环
+						
+						console.log('切换到下一个视频: 当前索引=' + currentIndex + ', 下一个索引=' + nextIndex);
 						
 						// 尝试通过导航按钮切换
 						var $navItems = $('.navigation .item');
@@ -694,6 +696,19 @@
 							var $nextNavItem = $navItems.eq(nextIndex);
 							if ($nextNavItem.length > 0) {
 								$nextNavItem[0].click();
+								// 确保视频自动播放
+								setTimeout(function() {
+									var $nextSlide = slides.eq(nextIndex);
+									var $videos = $nextSlide.find('video');
+									$videos.each(function() {
+										var video = this;
+										if (video.paused) {
+											video.play().catch(function(err) {
+												console.log('自动播放被阻止:', err);
+											});
+										}
+									});
+								}, 300);
 								return;
 							}
 						}
@@ -702,25 +717,50 @@
 						var $navButtons = $('.navigation .button');
 						if ($navButtons.length > nextIndex) {
 							$navButtons.eq(nextIndex)[0].click();
+							// 确保视频自动播放
+							setTimeout(function() {
+								var $nextSlide = slides.eq(nextIndex);
+								var $videos = $nextSlide.find('video');
+								$videos.each(function() {
+									var video = this;
+									if (video.paused) {
+										video.play().catch(function(err) {
+											console.log('自动播放被阻止:', err);
+										});
+									}
+								});
+							}, 300);
 						}
 					}
 
-					// 当slide切换后，为新slide的视频恢复loop（如果需要）
-					// 但如果是自动切换，则移除loop以便下次自动切换
+					// 当slide切换后，为新slide的视频移除loop以便自动切换
+					// 监听slide切换事件，确保新视频的loop被移除
+					var lastActiveIndex = -1;
 					var checkSlideChange = setInterval(function() {
 						var $activeSlide = $('.slide.active, .slide:visible').first();
 						if ($activeSlide.length > 0) {
-							var $videos = $activeSlide.find('video');
-							$videos.each(function() {
-								var video = this;
-								// 如果启用了自动切换，且视频有loop，移除它
-								if (autoNextEnabled && video.loop) {
-									video.loop = false;
-									$(video).data('originalLoop', true);
-								}
-							});
+							var currentIndex = slides.index($activeSlide);
+							// 如果切换到了新的slide，移除loop并确保视频播放
+							if (currentIndex !== lastActiveIndex && autoNextEnabled) {
+								lastActiveIndex = currentIndex;
+								var $videos = $activeSlide.find('video');
+								$videos.each(function() {
+									var video = this;
+									// 移除loop以便视频播放完后触发ended事件
+									if (video.loop) {
+										video.loop = false;
+										$(video).data('originalLoop', true);
+									}
+									// 确保视频正在播放
+									if (video.paused) {
+										video.play().catch(function(err) {
+											console.log('视频自动播放被阻止:', err);
+										});
+									}
+								});
+							}
 						}
-					}, 1000);
+					}, 500);
 				}
 
 				// 延迟初始化
